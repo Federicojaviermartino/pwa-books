@@ -15,16 +15,18 @@ Aplicación lista-detalle de libros desarrollada en **Angular 19** y transformad
 - Home con buscador y toggle **cards / tabla** (Angular Material).
 - Spinner mientras se carga la respuesta.
 - Animación stagger en la aparición de la lista.
-- Detalle con botón **back**, **show all details** y `MatTabGroup` + `MatExpansionPanel` + `MatProgressBar` + `MatSlider`.
+- Detalle con botón **Volver**, botón **Mostrar detalles** y `MatTabGroup` + `MatExpansionPanel` + `MatProgressBar` + `MatSlider`.
 - Componentes base reutilizables: `BookCardComponent` y `BookGridComponent`.
+- Traducción automática de descripciones al español mediante MyMemory cuando OpenLibrary no las devuelve ya traducidas.
 
 ## PWA
 
 - Manifest configurado con nombre, icons (8 tamaños), `theme_color`, `display: standalone`, `start_url`.
-- Service worker con tres `dataGroups` de cache:
+- Service worker con cuatro `dataGroups` de cache:
   - `openlibrary-search` → estrategia *freshness* (1h, 50 entradas).
   - `openlibrary-works` → estrategia *performance* (7d, 100 entradas).
   - `openlibrary-covers` → estrategia *performance* (30d, 200 entradas).
+  - `mymemory-translation` → estrategia *performance* (30d, 500 entradas).
 - `assetGroups` con prefetch de la shell e icons en lazy.
 
 ## Comandos
