@@ -1,0 +1,10 @@
+<mat-toolbar color="primary" class="app-toolbar">
+  <a class="brand" (click)="goHome()" role="button" tabindex="0">
+    <mat-icon>menu_book</mat-icon>
+    <span>{{ title }}</span>
+  </a>
+</mat-toolbar>
+
+<main class="app-content">
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,90 @@
+<section class="home">
+  <header class="toolbar">
+    <div class="search">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Buscar libros</mat-label>
+        <input
+          matInput
+          [(ngModel)]="query"
+          (keyup.enter)="search()"
+          placeholder="Título, autor, tema…"
+        />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+      <button mat-flat-button color="primary" (click)="search()">Buscar</button>
+    </div>
+
+    <mat-button-toggle-group
+      [(value)]="view"
+      hideSingleSelectionIndicator
+      aria-label="Modo de vista"
+    >
+      <mat-button-toggle value="cards" aria-label="Modo cards">
+        <mat-icon>grid_view</mat-icon>
+      </mat-button-toggle>
+      <mat-button-toggle value="table" aria-label="Modo tabla">
+        <mat-icon>view_list</mat-icon>
+      </mat-button-toggle>
+    </mat-button-toggle-group>
+  </header>
+
+  @if (loading) {
+    <div class="spinner-wrapper">
+      <mat-spinner diameter="56"></mat-spinner>
+      <p>Cargando libros…</p>
+    </div>
+  } @else if (errorKind === 'rate-limit') {
+    <div class="error-state">
+      <mat-icon>hourglass_empty</mat-icon>
+      <p>Se ha alcanzado el límite de peticiones.</p>
+      <button mat-stroked-button color="primary" (click)="search()">
+        Reintentar
+      </button>
+    </div>
+  } @else if (errorKind === 'network') {
+    <div class="error-state">
+      <mat-icon>wifi_off</mat-icon>
+      <p>No hay conexión. Mostraremos resultados cacheados si los hay.</p>
+      <button mat-stroked-button color="primary" (click)="search()">
+        Reintentar
+      </button>
+    </div>
+  } @else if (errorKind === 'unknown') {
+    <div class="error-state">
+      <mat-icon>error_outline</mat-icon>
+      <p>Ha ocurrido un error al consultar la API.</p>
+      <button mat-stroked-button color="primary" (click)="search()">
+        Reintentar
+      </button>
+    </div>
+  } @else if (!hasSearched) {
+    <div class="welcome">
+      <mat-icon>menu_book</mat-icon>
+      <h2>Bienvenido a PWA Books</h2>
+      <p>Escribe un título, autor o tema en el buscador para empezar.</p>
+    </div>
+  } @else if (books.length === 0) {
+    <div class="empty">
+      <mat-icon>search_off</mat-icon>
+      <p>No se han encontrado libros para "{{ lastSearchedTerm }}"</p>
+    </div>
+  } @else {
+    @if (view === 'cards') {
+      <div class="cards-grid" [@listAnimation]="books.length">
+        @for (book of books; track book.key) {
+          <app-book-card
+            [book]="book"
+            (selected)="goToDetail($event)"
+          ></app-book-card>
+        }
+      </div>
+    } @else {
+      <div [@listAnimation]="books.length">
+        <app-book-grid
+          [books]="books"
+          (selected)="goToDetail($event)"
+        ></app-book-grid>
+      </div>
+    }
+  }
+</section>

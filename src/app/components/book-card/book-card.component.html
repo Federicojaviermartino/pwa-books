@@ -1,0 +1,15 @@
+<mat-card class="book-card" appearance="outlined" (click)="onClick()">
+  <div class="cover">
+    <img [src]="coverUrl" [alt]="book.title" loading="lazy" />
+  </div>
+  <mat-card-content>
+    <h3 class="title">{{ book.title }}</h3>
+    <p class="author">{{ authors }}</p>
+    @if (book.firstPublishYear) {
+      <p class="year">
+        <mat-icon inline>event</mat-icon>
+        {{ book.firstPublishYear }}
+      </p>
+    }
+  </mat-card-content>
+</mat-card>

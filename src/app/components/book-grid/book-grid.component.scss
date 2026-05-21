@@ -1,0 +1,21 @@
+.grid-wrapper {
+  overflow-x: auto;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.book-table {
+  width: 100%;
+}
+
+.row-clickable {
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(63, 81, 181, 0.05);
+  }
+}
+
+th.mat-mdc-header-cell {
+  font-weight: 600;
+}
